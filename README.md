@@ -11,6 +11,7 @@ Flutter/Dart offline-first fish landing, cold-chain and boat settlement applicat
 
 ## Build
 ```bash
+flutter create --platforms=android,web --project-name soko_samaki .
 flutter pub get
 flutter analyze
 flutter build web --wasm
