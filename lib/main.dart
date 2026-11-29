@@ -35,9 +35,9 @@ class Store extends ChangeNotifier {
  Future<void> init()async{prefs=await SharedPreferences.getInstance();_load('catches',(j)=>catches.add(CatchEntry.from(j)));_load('crates',(j)=>crates.add(CrateEntry.from(j)));_load('advances',(j)=>advances.add(AdvanceEntry.from(j)));role=Role.values.byName(prefs.getString('role')??'manager');theme=ThemeModeChoice.values.byName(prefs.getString('theme')??'deepLake');}
  void _load(String k,void Function(Map<String,dynamic>) add){try{for(final j in jsonDecode(prefs.getString(k)??'[]')){add(Map<String,dynamic>.from(j));}}catch(_){prefs.remove(k);}}
  Future<void> save()async{await prefs.setString('catches',jsonEncode(catches.map((e)=>e.json()).toList()));await prefs.setString('crates',jsonEncode(crates.map((e)=>e.json()).toList()));await prefs.setString('advances',jsonEncode(advances.map((e)=>e.json()).toList()));notifyListeners();}
- double get gross=>catches.fold(0,(a,b)=>a+b.value);double get weight=>catches.fold(0,(a,b)=>a+b.kg);double get shrink=>crates.fold(0,(a,b)=>a+b.shrink);
- double advanceFor(String b)=>advances.where((e)=>e.boat==b).fold(0,(a,b)=>a+b.amount);
- double payout(String b)=>catches.where((e)=>e.boat==b).fold(0,(a,b)=>a+b.value)-advanceFor(b);
+ double get gross=>catches.fold(0.0,(a,b)=>a+b.value);double get weight=>catches.fold(0.0,(a,b)=>a+b.kg);double get shrink=>crates.fold(0.0,(a,b)=>a+b.shrink);
+ double advanceFor(String b)=>advances.where((e)=>e.boat==b).fold(0.0,(a,b)=>a+b.amount);
+ double payout(String b)=>catches.where((e)=>e.boat==b).fold(0.0,(a,b)=>a+b.value)-advanceFor(b);
  Future<void> addCatch(CatchEntry e)async{catches.insert(0,e);await save();}
  Future<void> addCrate(CrateEntry e)async{crates.insert(0,e);await save();}
  Future<void> addAdvance(AdvanceEntry e)async{advances.insert(0,e);await save();}
